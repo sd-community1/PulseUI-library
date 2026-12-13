@@ -132,3 +132,8 @@ a:hover{color:#fff!important}
  .searchbtn .t,.searchbtn kbd{display:none}
 }
 @media(max-width:420px){main{padding:24px 16px 50px}h1{font-size:2rem}}
+
+/* Lucide icon sizing */
+.icon{width:19px;height:19px;display:inline-block;flex:0 0 auto;stroke:currentColor;stroke-width:1.8;fill:none}
+.ibtn .icon{width:20px;height:20px}
+.searchbtn .icon{width:17px;height:17px}

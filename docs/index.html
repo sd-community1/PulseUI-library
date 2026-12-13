@@ -13,13 +13,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint" color-interpolation-filters="sRGB"><feFlood id="tintFlood" flood-color="#c026d3" result="f"/><feComposite in="f" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top">
-  <button class="ibtn" id="menu" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="ibtn" id="menu" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu" class="icon"></i></button>
   <a class="brand" href="#/"><img src="assets/logo.svg" alt="" width="28" height="28"><span>PulseUI</span></a>
   <span class="ver" id="ver"></span>
   <span class="sp"></span>
-  <button class="btn searchbtn" id="sbtn" aria-label="Search documentation"><span class="t">Search</span> <kbd>Ctrl K</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-  <a class="ibtn" id="gh" href="https://github.com/sd-community1/PulseUI-library" aria-label="GitHub repository" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-  <button class="ibtn" id="theme" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></button>
+  <button class="btn searchbtn" id="sbtn" aria-label="Search documentation"><span class="t">Search</span> <kbd>Ctrl K</kbd><i data-lucide="search" class="icon"></i></button>
+  <a class="ibtn" id="gh" href="https://github.com/sd-community1/PulseUI-library" aria-label="GitHub repository" target="_blank" rel="noopener noreferrer"><i data-lucide="arrow-up-right" class="icon"></i></a>
+  <button class="ibtn" id="theme" aria-label="Toggle light and dark theme"><i data-lucide="sun-moon" class="icon"></i></button>
 </header>
 <div class="layout">
   <nav class="side" id="side" aria-label="Documentation"></nav>
@@ -34,6 +34,8 @@
 <script src="data/bundle.js"></script>
 <script src="vendor/mini-md.js"></script>
 <script src="vendor/lua-highlight.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <script src="js/app.js"></script>
+<script>if(window.lucide){lucide.createIcons({attrs:{class:"icon"}});}</script>
 </body>
 </html>
