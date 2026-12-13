@@ -1,26 +1,23 @@
-PulseUI - Terms of Use
+PulseUI License
 
-[ Replace this text with your own license / terms of use. ]
+Copyright (c) 2026 VNDXS.
 
-Suggested points to cover:
-  1. Who may use the library (personal, commercial).
+Permission is granted, free of charge, to use, copy, modify and redistribute
+PulseUI (the library, its icons and its logo) for personal and commercial
+purposes, provided that:
 
-For commercial and personal use
+1. Credit. Any script, product or redistribution that uses PulseUI must
+   credit "PulseUI by VNDXS" in a visible place: its description, README
+   or user interface.
+2. Notice. Copies of the library source must keep this license file.
+3. Modifications. Modified versions may be shared if they are clearly marked
+   as modified and keep the credit above.
+4. Icons and logo. They may be used outside PulseUI under the same
+   conditions. The PulseUI name and logo must not be used to suggest that
+   your product is official or endorsed by the author.
 
-  2. Whether others may modify it and redistribute it.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
 
-Acceptable provided the name is mentioned.
-
-  3. Whether credit to the author is required.
-
-Mentioning the name is required and is among the conditions.
-
-  4. Whether the icons / logo may be used outside PulseUI.
-
-Accepted under the license and mention of the name
-
-  5. Warranty disclaimer and liability limit.
-
-Full disclaimer of liability for the use of the library by the individual
-
-Copyright (c) 2026 <VNDXS>. All rights reserved unless stated otherwise above.
+Rights not expressly granted are reserved.
