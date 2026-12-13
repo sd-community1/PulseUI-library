@@ -1,7 +1,8 @@
 --[[
-  PulseUI  v1.0.0   -   Roblox UI library for script hubs (MIT)
+  PulseUI  v1.0.0   -   Roblox UI library for script hubs
+  License: see the LICENSE file in the repository (set by the author)
 
-  local PulseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/PulseUI/v1.0.0/PulseUI.lua"))()
+  local PulseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/sd-community1/PulseUI-library/refs/heads/main/PulseUI.lua"))()
   local Win = PulseUI.CreateWindow({ Title = "My Script", Icon = "sparkles", Theme = "Obsidian", Folder = "MyScript" })
   local Tab = Win:AddTab("Main", "home")
   local Sec = Tab:Section("General", "Left")
@@ -48,11 +49,11 @@ do
 
     -- ───── Icons ─────
     -- The icon sheet (icons/sheet.png, 64px cells) is downloaded once from BaseUrl and cached with writefile.
-    -- Override the host with:   getgenv().PULSEUI_BASE = "https://raw.githubusercontent.com/<you>/PulseUI/<tag>/"
+    -- Override the host with:   getgenv().PULSEUI_BASE = "https://raw.githubusercontent.com/sd-community1/PulseUI-library/refs/heads/main/"
     -- Or use an uploaded sheet: getgenv().PULSEUI_ICON_ASSET = "rbxassetid://123"
     -- If nothing works the UI still runs and shows simple text glyphs instead of icons.
     PulseUI.Version = "1.0.0"
-    PulseUI.BaseUrl = "https://raw.githubusercontent.com/YOUR_USER/PulseUI/main/"
+    PulseUI.BaseUrl = "https://raw.githubusercontent.com/sd-community1/PulseUI-library/refs/heads/main/"
     local ICON_REV = 1
     local ICON_CELL = 64
     local ICON_POS = {

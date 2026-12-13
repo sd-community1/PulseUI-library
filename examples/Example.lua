@@ -1,5 +1,5 @@
 -- PulseUI example: every component in one window
-local PulseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/PulseUI/main/PulseUI.lua"))()
+local PulseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/sd-community1/PulseUI-library/refs/heads/main/PulseUI.lua"))()
 
 local Win = PulseUI.CreateWindow({
     Title = "Example Hub", Icon = "sparkles", Theme = "Obsidian", Folder = "ExampleHub",
