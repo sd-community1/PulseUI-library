@@ -11,7 +11,7 @@ drawn specifically for it.
 ## Install
 
 ```lua
-local PulseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USER/PulseUI/v1.0.0/PulseUI.lua"))()
+local PulseUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/sd-community1/PulseUI-library/refs/heads/main/PulseUI.lua"))()
 ```
 
 Replace `YOUR_USER` with the GitHub account that hosts this repo, **and pin a tag** (`v1.0.0`) instead of `main`
