@@ -6,7 +6,7 @@ A modern Roblox UI library for script hubs: tabs, sections, toggles, sliders, dr
 color pickers, stacked notifications, config save/load, four built-in themes and **142 bold, rounded icons** drawn
 for it. One Lua file, no dependencies.
 
-`v1.0.0` &middot; MIT license
+`v1.0.0` &middot; MIT license &middot; [Documentation](https://sd-community1.github.io/PulseUI-library/)
 
 ## Install
 
