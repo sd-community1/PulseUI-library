@@ -1,0 +1,1031 @@
+{
+ "functions": [
+  {
+   "owner": "PulseUI",
+   "name": "CreateWindow",
+   "signature": "PulseUI.CreateWindow(opts)",
+   "description": "Creates a window and returns the window object. The `ScreenGui` is parented to `gethui()` when available, then `CoreGui`, then `PlayerGui`.",
+   "params": [
+    {
+     "name": "opts",
+     "type": "table",
+     "default": "{}",
+     "description": "Window options. See the option table.",
+     "optional": true
+    }
+   ],
+   "returns": "The window object (`Win`)."
+  },
+  {
+   "owner": "PulseUI",
+   "name": "HasIcon",
+   "signature": "PulseUI.HasIcon(name)",
+   "description": "Returns `true` if the icon name (or one of its aliases) is built in or registered.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "Icon name.",
+     "optional": false
+    }
+   ],
+   "returns": "`boolean`."
+  },
+  {
+   "owner": "PulseUI",
+   "name": "IconNames",
+   "signature": "PulseUI.IconNames()",
+   "description": "Returns a sorted list of every built-in and registered icon name.",
+   "params": [],
+   "returns": "`{ string }`."
+  },
+  {
+   "owner": "PulseUI",
+   "name": "RegisterIcon",
+   "signature": "PulseUI.RegisterIcon(name, image, rectOffset, rectSize)",
+   "description": "Registers your own icon, either a whole image or one cell inside a sheet.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "Name to use in `AddTab`, `Buttons` and `CreateWindow`.",
+     "optional": false
+    },
+    {
+     "name": "image",
+     "type": "string",
+     "default": "",
+     "description": "Image URL, for example `rbxassetid://123456`.",
+     "optional": false
+    },
+    {
+     "name": "rectOffset",
+     "type": "Vector2",
+     "default": "Vector2.new(0, 0)",
+     "description": "Top-left corner of the cell inside the image.",
+     "optional": true
+    },
+    {
+     "name": "rectSize",
+     "type": "Vector2",
+     "default": "Vector2.new(0, 0)",
+     "description": "Cell size. Leave as default for a whole image.",
+     "optional": true
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "AddTab",
+   "signature": "Win:AddTab(name, iconName, bottom)",
+   "description": "Adds a tab button to the sidebar and returns the tab.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "Tab name.",
+     "optional": false
+    },
+    {
+     "name": "iconName",
+     "type": "string",
+     "default": "",
+     "description": "Icon name from the icon list.",
+     "optional": false
+    },
+    {
+     "name": "bottom",
+     "type": "boolean",
+     "default": "false",
+     "description": "Pin the tab to the bottom of the sidebar.",
+     "optional": true
+    }
+   ],
+   "returns": "The tab object (`Tab`)."
+  },
+  {
+   "owner": "Window",
+   "name": "Notify",
+   "signature": "Win:Notify(text, dur, kind, title)",
+   "description": "Shows a toast notification in the top-right corner.",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Message text.",
+     "optional": false
+    },
+    {
+     "name": "dur",
+     "type": "number",
+     "default": "3",
+     "description": "Seconds before the toast closes.",
+     "optional": true
+    },
+    {
+     "name": "kind",
+     "type": "string",
+     "default": "info",
+     "description": "`\"info\"` or `\"warning\"`.",
+     "optional": true
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "default": "nil",
+     "description": "Optional bold title line.",
+     "optional": true
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "SetPreset",
+   "signature": "Win:SetPreset(name)",
+   "description": "Switches to a built-in theme preset.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "`Obsidian`, `Graphite`, `Magenta` or `Paper`. Unknown names fall back to `Obsidian`.",
+     "optional": false
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "SetColor",
+   "signature": "Win:SetColor(key, c)",
+   "description": "Sets one theme color and re-derives the dependent colors.",
+   "params": [
+    {
+     "name": "key",
+     "type": "string",
+     "default": "",
+     "description": "`Window`, `Card`, `Text`, `Dim` or `Accent`.",
+     "optional": false
+    },
+    {
+     "name": "c",
+     "type": "Color3",
+     "default": "",
+     "description": "New color.",
+     "optional": false
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "SetScale",
+   "signature": "Win:SetScale(v)",
+   "description": "Sets a user scale multiplier applied on top of the automatic fit-to-screen scale. The result is clamped so the window always fits.",
+   "params": [
+    {
+     "name": "v",
+     "type": "number",
+     "default": "1",
+     "description": "Scale multiplier.",
+     "optional": false
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "SetMinimized",
+   "signature": "Win:SetMinimized(v)",
+   "description": "Collapses the window to a header pill, or expands it.",
+   "params": [
+    {
+     "name": "v",
+     "type": "boolean",
+     "default": "",
+     "description": "`true` to minimize.",
+     "optional": false
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "SetVisible",
+   "signature": "Win:SetVisible(v)",
+   "description": "Shows or hides the window with a short animation. This is what `ToggleKey` calls.",
+   "params": [
+    {
+     "name": "v",
+     "type": "boolean",
+     "default": "",
+     "description": "`true` to show.",
+     "optional": false
+    }
+   ],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "Toggle",
+   "signature": "Win:Toggle()",
+   "description": "Flips visibility.",
+   "params": [],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "Close",
+   "signature": "Win:Close()",
+   "description": "Plays the close animation, calls `OnClose`, then destroys the window.",
+   "params": [],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "RequestClose",
+   "signature": "Win:RequestClose()",
+   "description": "Opens the confirmation dialog. Confirming calls `Close`. The dialog text comes from `Title` and `CloseBody`.",
+   "params": [],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Window",
+   "name": "SaveConfig",
+   "signature": "Win:SaveConfig(name)",
+   "description": "Writes every flagged control to `<Folder>/<name>.json`.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "Config name without extension.",
+     "optional": false
+    }
+   ],
+   "returns": "`ok, err`. `false` with a message when file functions are missing or the name is empty."
+  },
+  {
+   "owner": "Window",
+   "name": "LoadConfig",
+   "signature": "Win:LoadConfig(name)",
+   "description": "Reads `<Folder>/<name>.json` and applies each value to the control with the same flag. Callbacks run.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "Config name.",
+     "optional": false
+    }
+   ],
+   "returns": "`true`, or `false, message` when the file cannot be read."
+  },
+  {
+   "owner": "Window",
+   "name": "ListConfigs",
+   "signature": "Win:ListConfigs()",
+   "description": "Lists saved config names in the window folder, sorted.",
+   "params": [],
+   "returns": "`{ string }`. Empty when `listfiles` or the file functions are missing."
+  },
+  {
+   "owner": "Window",
+   "name": "DeleteConfig",
+   "signature": "Win:DeleteConfig(name)",
+   "description": "Deletes a saved config file.",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "default": "",
+     "description": "Config name.",
+     "optional": false
+    }
+   ],
+   "returns": "`ok, err`. `false, message` when `delfile` is missing."
+  },
+  {
+   "owner": "Window",
+   "name": "Destroy",
+   "signature": "Win:Destroy()",
+   "description": "Disconnects all connections and removes the `ScreenGui` immediately, without calling `OnClose`.",
+   "params": [],
+   "returns": "Nothing."
+  },
+  {
+   "owner": "Tab",
+   "name": "Section",
+   "signature": "Tab:Section(title, side)",
+   "description": "Adds a titled card to a column and returns the section.",
+   "params": [
+    {
+     "name": "title",
+     "type": "string",
+     "default": "",
+     "description": "Section title, shown in capitals.",
+     "optional": false
+    },
+    {
+     "name": "side",
+     "type": "string",
+     "default": "\"Left\"",
+     "description": "`\"Left\"` or `\"Right\"`. Any other value uses the left column.",
+     "optional": true
+    }
+   ],
+   "returns": "The section object (`Sec`)."
+  },
+  {
+   "owner": "Section",
+   "name": "Toggle",
+   "signature": "Sec:Toggle(text, default, cb, flag)",
+   "description": "See the Toggle page.",
+   "params": [],
+   "returns": "See the Toggle page.",
+   "ref": "toggle"
+  },
+  {
+   "owner": "Section",
+   "name": "Slider",
+   "signature": "Sec:Slider(text, min, max, default, cb, o, flag)",
+   "description": "See the Slider page.",
+   "params": [],
+   "returns": "See the Slider page.",
+   "ref": "slider"
+  },
+  {
+   "owner": "Section",
+   "name": "Dropdown",
+   "signature": "Sec:Dropdown(text, values, default, cb, flag)",
+   "description": "See the Dropdown page.",
+   "params": [],
+   "returns": "See the Dropdown page.",
+   "ref": "dropdown"
+  },
+  {
+   "owner": "Section",
+   "name": "MultiSelect",
+   "signature": "Sec:MultiSelect(text, items, state, cb, flag)",
+   "description": "See the MultiSelect page.",
+   "params": [],
+   "returns": "See the MultiSelect page.",
+   "ref": "multiselect"
+  },
+  {
+   "owner": "Section",
+   "name": "Buttons",
+   "signature": "Sec:Buttons(list)",
+   "description": "See the Buttons page.",
+   "params": [],
+   "returns": "See the Buttons page.",
+   "ref": "buttons"
+  },
+  {
+   "owner": "Section",
+   "name": "Button",
+   "signature": "Sec:Button(text, cb, icon, danger)",
+   "description": "See the Button page.",
+   "params": [],
+   "returns": "See the Button page.",
+   "ref": "buttons"
+  },
+  {
+   "owner": "Section",
+   "name": "Info",
+   "signature": "Sec:Info(text, value)",
+   "description": "See the Info page.",
+   "params": [],
+   "returns": "See the Info page.",
+   "ref": "info"
+  },
+  {
+   "owner": "Section",
+   "name": "Paragraph",
+   "signature": "Sec:Paragraph(text)",
+   "description": "See the Paragraph page.",
+   "params": [],
+   "returns": "See the Paragraph page.",
+   "ref": "paragraph"
+  },
+  {
+   "owner": "Section",
+   "name": "TextBox",
+   "signature": "Sec:TextBox(text, placeholder, cb)",
+   "description": "See the TextBox page.",
+   "params": [],
+   "returns": "See the TextBox page.",
+   "ref": "textbox"
+  },
+  {
+   "owner": "Section",
+   "name": "Keybind",
+   "signature": "Sec:Keybind(text, default, cb, flag)",
+   "description": "See the Keybind page.",
+   "params": [],
+   "returns": "See the Keybind page.",
+   "ref": "keybind"
+  },
+  {
+   "owner": "Section",
+   "name": "ColorPicker",
+   "signature": "Sec:ColorPicker(text, default, cb, flag)",
+   "description": "See the ColorPicker page.",
+   "params": [],
+   "returns": "See the ColorPicker page.",
+   "ref": "colorpicker"
+  }
+ ],
+ "options": [
+  {
+   "name": "Title",
+   "type": "string",
+   "default": "\"PulseUI\"",
+   "description": "Window title. Also used in the close dialog title.",
+   "optional": true
+  },
+  {
+   "name": "Icon",
+   "type": "string",
+   "default": "\"sparkles\"",
+   "description": "Icon shown next to the title.",
+   "optional": true
+  },
+  {
+   "name": "Theme",
+   "type": "string",
+   "default": "\"Obsidian\"",
+   "description": "Preset: `Obsidian`, `Graphite`, `Magenta` or `Paper`. Unknown names fall back to `Obsidian`.",
+   "optional": true
+  },
+  {
+   "name": "Folder",
+   "type": "string",
+   "default": "\"PulseUI\"",
+   "description": "Folder for config files, and prefix of the `ScreenGui` name (`<Folder>UI`).",
+   "optional": true
+  },
+  {
+   "name": "ToggleKey",
+   "type": "Enum.KeyCode",
+   "default": "nil",
+   "description": "Key that shows or hides the window.",
+   "optional": true
+  },
+  {
+   "name": "OnClose",
+   "type": "function",
+   "default": "nil",
+   "description": "Called (inside `pcall`) when the window closes through `Close`, before it is destroyed.",
+   "optional": true
+  },
+  {
+   "name": "CloseBody",
+   "type": "string",
+   "default": "built-in text",
+   "description": "Body text of the close confirmation dialog.",
+   "optional": true
+  }
+ ],
+ "fields": [
+  {
+   "owner": "PulseUI",
+   "name": "Version",
+   "type": "string",
+   "description": "Library version, `\"1.0.0\"` in this release."
+  },
+  {
+   "owner": "PulseUI",
+   "name": "BaseUrl",
+   "type": "string",
+   "description": "Default host used to download `icons/sheet.png`. Overridden by `getgenv().PULSEUI_BASE`."
+  },
+  {
+   "owner": "PulseUI",
+   "name": "PresetNames",
+   "type": "{ string }",
+   "description": "`{ \"Obsidian\", \"Graphite\", \"Magenta\", \"Paper\" }`."
+  },
+  {
+   "owner": "Window",
+   "name": "Flags",
+   "type": "table",
+   "description": "Map of flag name to `{ get, set }` for every flagged control."
+  },
+  {
+   "owner": "Window",
+   "name": "Theme",
+   "type": "table",
+   "description": "Live theme colors (`Color3` values)."
+  },
+  {
+   "owner": "Window",
+   "name": "Gui",
+   "type": "ScreenGui",
+   "description": "The window's `ScreenGui`."
+  },
+  {
+   "owner": "Window",
+   "name": "ToggleKey",
+   "type": "Enum.KeyCode?",
+   "description": "Current toggle key. Assign a new `Enum.KeyCode` to change it at runtime."
+  }
+ ],
+ "elements": [
+  {
+   "slug": "toggle",
+   "name": "Toggle",
+   "method": "Toggle",
+   "description": "An on/off switch.",
+   "signature": "Sec:Toggle(text, default, cb, flag)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Row label.",
+     "optional": false
+    },
+    {
+     "name": "default",
+     "type": "boolean",
+     "default": "false",
+     "description": "Initial state. Any truthy value counts as on.",
+     "optional": true
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(state: boolean)`. Runs on each change.",
+     "optional": true
+    },
+    {
+     "name": "flag",
+     "type": "string",
+     "default": "nil",
+     "description": "Config key. Flagged controls are saved and restored by `SaveConfig` and `LoadConfig`.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Set(v, silent)` and `Get()`.",
+   "example": "local Auto = Sec:Toggle(\"Auto save\", true, function(v)\n    print(\"auto save\", v)\nend, \"autosave\")\n\nprint(Auto.Get())      -- true\nAuto.Set(false, true)  -- change without calling the callback",
+   "notes": [
+    "The callback is not called when the toggle is created.",
+    "`Set(v, silent)` calls the callback unless `silent` is truthy.",
+    "The flag stores a boolean."
+   ],
+   "related": [
+    "slider",
+    "configs"
+   ],
+   "preview": "toggle"
+  },
+  {
+   "slug": "slider",
+   "name": "Slider",
+   "method": "Slider",
+   "description": "A draggable number slider with a value label.",
+   "signature": "Sec:Slider(text, min, max, default, cb, o, flag)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Row label.",
+     "optional": false
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "",
+     "description": "Lowest value.",
+     "optional": false
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "",
+     "description": "Highest value.",
+     "optional": false
+    },
+    {
+     "name": "default",
+     "type": "number",
+     "default": "min",
+     "description": "Initial value.",
+     "optional": true
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(value: number)`. Runs when the value changes.",
+     "optional": true
+    },
+    {
+     "name": "o",
+     "type": "table",
+     "default": "{}",
+     "description": "Options table: `step` (default `1`) and `suffix` (default empty string, appended to the label).",
+     "optional": true
+    },
+    {
+     "name": "flag",
+     "type": "string",
+     "default": "nil",
+     "description": "Config key. Flagged controls are saved and restored by `SaveConfig` and `LoadConfig`.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Set(v, silent)` and `Get()`.",
+   "example": "local Speed = Sec:Slider(\"Speed\", 1, 100, 16, function(v)\n    print(\"speed\", v)\nend, { step = 1, suffix = \" sps\" }, \"speed\")\n\nSpeed.Set(50)",
+   "notes": [
+    "`Set` rounds to the nearest `step` and clamps to `min` and `max`.",
+    "`Set` does nothing when the rounded value equals the current value, unless `silent` is passed.",
+    "Because `o` comes before `flag`, pass `nil` or `{}` for `o` when you only need a flag."
+   ],
+   "related": [
+    "toggle",
+    "dropdown"
+   ],
+   "preview": "slider"
+  },
+  {
+   "slug": "dropdown",
+   "name": "Dropdown",
+   "method": "Dropdown",
+   "description": "A single-choice list that opens in a popup.",
+   "signature": "Sec:Dropdown(text, values, default, cb, flag)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Row label.",
+     "optional": false
+    },
+    {
+     "name": "values",
+     "type": "{ any }",
+     "default": "",
+     "description": "Choices, in display order.",
+     "optional": false
+    },
+    {
+     "name": "default",
+     "type": "any",
+     "default": "values[1]",
+     "description": "Initially selected value.",
+     "optional": true
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(value)`. Runs when a choice is picked.",
+     "optional": true
+    },
+    {
+     "name": "flag",
+     "type": "string",
+     "default": "nil",
+     "description": "Config key. Flagged controls are saved and restored by `SaveConfig` and `LoadConfig`.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Set(v, silent)`, `Get()` and `SetValues(list)`.",
+   "example": "local Mode = Sec:Dropdown(\"Mode\", { \"Easy\", \"Normal\", \"Hard\" }, \"Normal\", function(v)\n    print(\"mode\", v)\nend, \"mode\")\n\nMode.SetValues({ \"Easy\", \"Normal\", \"Hard\", \"Insane\" })",
+   "notes": [
+    "`Set` stores any value and does not check it against the list.",
+    "`SetValues` replaces the list used by the popup. It does not change the current selection.",
+    "The flag stores the selected value, so keep values JSON-friendly (strings or numbers)."
+   ],
+   "related": [
+    "multiselect",
+    "buttons"
+   ],
+   "preview": "dropdown"
+  },
+  {
+   "slug": "multiselect",
+   "name": "MultiSelect",
+   "method": "MultiSelect",
+   "description": "A collapsible list of toggles with All and None buttons.",
+   "signature": "Sec:MultiSelect(text, items, state, cb, flag)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Header label. The header shows `on/total`.",
+     "optional": false
+    },
+    {
+     "name": "items",
+     "type": "{ string }",
+     "default": "",
+     "description": "Item names, in display order.",
+     "optional": false
+    },
+    {
+     "name": "state",
+     "type": "table",
+     "default": "{}",
+     "description": "Map of item name to boolean. An item is on unless its value is `false`.",
+     "optional": true
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(name: string, on: boolean)`. Runs per item change.",
+     "optional": true
+    },
+    {
+     "name": "flag",
+     "type": "string",
+     "default": "nil",
+     "description": "Flag prefix. Each item is saved as `<flag>_<item name>`.",
+     "optional": true
+    }
+   ],
+   "returns": "Nothing. Items are plain toggles created inside the section.",
+   "example": "Sec:MultiSelect(\"Targets\", { \"Players\", \"NPCs\", \"Items\" }, { Players = true, NPCs = false }, function(name, on)\n    print(name, on)\nend, \"targets\")",
+   "notes": [
+    "An item missing from `state` is on. Pass `false` to start it off.",
+    "Each item is registered as its own flag: `targets_Players`, `targets_NPCs`, and so on. Do not reuse that pattern for another flag name.",
+    "All and None call the callback once for every item.",
+    "`state` is updated in place as the user changes items."
+   ],
+   "related": [
+    "dropdown",
+    "toggle"
+   ],
+   "preview": "multiselect"
+  },
+  {
+   "slug": "buttons",
+   "name": "Buttons",
+   "method": "Buttons",
+   "description": "One row of one or more buttons, each with an optional icon.",
+   "signature": "Sec:Buttons(list)\nSec:Button(text, cb, icon, danger)",
+   "params": [
+    {
+     "name": "list",
+     "type": "{ { text, cb, icon, danger } }",
+     "default": "",
+     "description": "Array of button definitions, used by `Buttons`. Buttons share the row width equally.",
+     "optional": false
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Button text (first item of each definition, or first argument of `Button`).",
+     "optional": false
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "",
+     "description": "Runs on click.",
+     "optional": false
+    },
+    {
+     "name": "icon",
+     "type": "string",
+     "default": "nil",
+     "description": "Icon name.",
+     "optional": true
+    },
+    {
+     "name": "danger",
+     "type": "boolean",
+     "default": "false",
+     "description": "Draws the button in the danger color.",
+     "optional": true
+    }
+   ],
+   "returns": "Nothing.",
+   "example": "Sec:Buttons({\n    { \"Notify\", function() Win:Notify(\"Hello\", 4, \"info\", \"Docs\") end, \"bell\" },\n    { \"Warn\", function() Win:Notify(\"Careful\", 4, \"warning\", \"Docs\") end, \"triangle-alert\" },\n})\n\nSec:Button(\"Delete\", function() print(\"deleted\") end, \"trash\", true)",
+   "notes": [
+    "`Button(...)` is a shortcut for a `Buttons` row with one entry.",
+    "Definitions are positional tables: `{ text, callback, icon, danger }`.",
+    "Buttons have no flag, because they hold no value."
+   ],
+   "related": [
+    "info",
+    "icons"
+   ],
+   "preview": "buttons"
+  },
+  {
+   "slug": "info",
+   "name": "Info",
+   "method": "Info",
+   "description": "A read-only label and value row.",
+   "signature": "Sec:Info(text, value)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Left label.",
+     "optional": false
+    },
+    {
+     "name": "value",
+     "type": "any",
+     "default": "\"\"",
+     "description": "Right value. Converted with `tostring`.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Set(value)`.",
+   "example": "local Version = Sec:Info(\"Version\", PulseUI.Version)\nVersion.Set(\"1.0.1\")",
+   "notes": [
+    "Info has no `Get` and no flag.",
+    "Long values are cut off with an ellipsis."
+   ],
+   "related": [
+    "paragraph",
+    "buttons"
+   ],
+   "preview": "info"
+  },
+  {
+   "slug": "paragraph",
+   "name": "Paragraph",
+   "method": "Paragraph",
+   "description": "A block of wrapped, dimmed text.",
+   "signature": "Sec:Paragraph(text)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Text to show. It wraps and the row grows to fit.",
+     "optional": false
+    }
+   ],
+   "returns": "Nothing.",
+   "example": "Sec:Paragraph(\"Use this for short help text. It wraps onto several lines when needed.\")",
+   "notes": [
+    "The text cannot be changed after creation. Use `Info` when you need to update a value."
+   ],
+   "related": [
+    "info",
+    "textbox"
+   ],
+   "preview": "paragraph"
+  },
+  {
+   "slug": "textbox",
+   "name": "TextBox",
+   "method": "TextBox",
+   "description": "A single-line text input.",
+   "signature": "Sec:TextBox(text, placeholder, cb)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Row label.",
+     "optional": false
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "\"...\"",
+     "description": "Placeholder text.",
+     "optional": true
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(text: string)`. Runs when the box loses focus.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Get()` and `Set(v)`.",
+   "example": "local Name = Sec:TextBox(\"Name\", \"type here\", function(text)\n    print(\"name is\", text)\nend)\n\nprint(Name.Get())",
+   "notes": [
+    "TextBox has no `flag` parameter, so its text is not saved in configs.",
+    "The callback runs on focus lost, not on every keystroke.",
+    "`Set` changes the text without calling the callback."
+   ],
+   "related": [
+    "keybind",
+    "paragraph"
+   ],
+   "preview": "textbox"
+  },
+  {
+   "slug": "keybind",
+   "name": "Keybind",
+   "method": "Keybind",
+   "description": "A button that records the next key the user presses.",
+   "signature": "Sec:Keybind(text, default, cb, flag)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Row label.",
+     "optional": false
+    },
+    {
+     "name": "default",
+     "type": "Enum.KeyCode",
+     "default": "nil",
+     "description": "Initial key. The button shows `None` when missing.",
+     "optional": true
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(key: Enum.KeyCode)`. Runs when a new key is recorded.",
+     "optional": true
+    },
+    {
+     "name": "flag",
+     "type": "string",
+     "default": "nil",
+     "description": "Config key. Flagged controls are saved and restored by `SaveConfig` and `LoadConfig`.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Set(name, silent)` and `Get()`. Both use the key **name** as a string.",
+   "example": "local Action = Sec:Keybind(\"Action key\", Enum.KeyCode.F, function(key)\n    print(\"new key\", key.Name)\nend, \"actionkey\")\n\nprint(Action.Get())       -- \"F\"\nAction.Set(\"G\", true)",
+   "notes": [
+    "Click the button, then press a key. Escape cancels and keeps the old key.",
+    "The callback receives an `Enum.KeyCode`. `Get` and the flag use its name, for example `\"F\"`.",
+    "`Set` ignores names that are not in `Enum.KeyCode`.",
+    "The Keybind itself does not run your feature. Listen for the key with `UserInputService` and compare to the recorded key."
+   ],
+   "related": [
+    "toggle",
+    "colorpicker"
+   ],
+   "preview": "keybind"
+  },
+  {
+   "slug": "colorpicker",
+   "name": "ColorPicker",
+   "method": "ColorPicker",
+   "description": "A color swatch that opens a picker popup.",
+   "signature": "Sec:ColorPicker(text, default, cb, flag)",
+   "params": [
+    {
+     "name": "text",
+     "type": "string",
+     "default": "",
+     "description": "Row label.",
+     "optional": false
+    },
+    {
+     "name": "default",
+     "type": "Color3",
+     "default": "",
+     "description": "Initial color.",
+     "optional": false
+    },
+    {
+     "name": "cb",
+     "type": "function",
+     "default": "nil",
+     "description": "`cb(color: Color3)`. Runs when the color changes.",
+     "optional": true
+    },
+    {
+     "name": "flag",
+     "type": "string",
+     "default": "nil",
+     "description": "Config key. Flagged controls are saved and restored by `SaveConfig` and `LoadConfig`.",
+     "optional": true
+    }
+   ],
+   "returns": "An object with `Set(c, silent)` and `Get()`. `Get` returns a hex string without `#`; `Set` accepts a `Color3` or a hex string.",
+   "example": "local Accent = Sec:ColorPicker(\"Accent\", Color3.fromRGB(192, 38, 211), function(c)\n    Win:SetColor(\"Accent\", c)\nend, \"accent\")\n\nprint(Accent.Get())   -- \"c026d3\"\nAccent.Set(\"6366f1\")",
+   "notes": [
+    "Pass a real `Color3` as `default`.",
+    "The flag stores a hex string such as `\"c026d3\"`.",
+    "See the Themes page to connect a picker to `SetColor`."
+   ],
+   "related": [
+    "keybind",
+    "themes"
+   ],
+   "preview": "colorpicker"
+  }
+ ]
+}
